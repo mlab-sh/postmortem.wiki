@@ -18,7 +18,7 @@ detected package managers: homebrew
 ```
 
 Recognized: `brew`, `apt`, `dpkg`, `pacman`, `dnf`, `rpm`, `nix`, `apk`, `port`,
-and on Windows `winget`, `msix`, `choco`, `scoop`, `arp`, `asep`, `task`. If no **supported**
+and on Windows `winget`, `msix`, `choco`, `scoop`, `arp`, `asep`, `task`, `service`, `jobs`, `posture`, `network`. If no **supported**
 manager is found, it exits `2`.
 
 On Windows, executables are resolved through `PATHEXT` - what sits on disk is
@@ -54,6 +54,10 @@ manager.
 | Add/Remove Programs | supported | [Add/Remove Programs](Add-Remove-Programs) |
 | Auto-start (ASEP) | supported | [Auto-start](Autostart) |
 | Scheduled tasks | supported | [Scheduled tasks](Scheduled-Tasks) |
+| Services & drivers | supported | [Services](Services) |
+| Jobs & file-based | supported | [Jobs](Jobs) |
+| Privilege & trust posture | supported | [Privilege posture](Privilege-Posture) |
+| Network posture | supported (`--deep`) | [Network posture](Network-Posture) |
 | macports | planned | (roadmap) |
 
 ## Common options
@@ -67,7 +71,9 @@ manager.
 | `--release <id:ver>` | Override the detected OS release for the vuln lookup (e.g. `debian:12`). |
 | `--depth <N>` | Limit tree depth. |
 | `--json` | Emit the resolved forest as JSON. |
+| `--webhook <URL>` | POST that JSON to a collector — see [Configuration](Configuration). |
 | `--manager <name>` | Audit this manager instead of the detected default. |
+| `--deep` | Also read the machine's [network posture](Network-Posture) (Windows). |
 | `--no-signatures` | Skip [binary trust](Binary-Trust) verification (Windows). |
 | `--no-progress` | Disable the animated progress UI. |
 

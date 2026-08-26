@@ -44,6 +44,10 @@
 - [Add/Remove Programs](Add-Remove-Programs)
 - [Auto-start (ASEP)](Autostart)
 - [Scheduled tasks](Scheduled-Tasks)
+- [Services & drivers](Services)
+- [Jobs & file-based](Jobs)
+- [Privilege & trust posture](Privilege-Posture)
+- [Network posture](Network-Posture)
 
 **Concepts**
 - [Install-time execution](Install-Time)
