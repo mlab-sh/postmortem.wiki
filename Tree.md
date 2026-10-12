@@ -45,6 +45,17 @@ postmortem tree . --online --languages  # + repo language / breakdown
 Scans the lockfile against the mlab SBOM API (`vuln.mlab.sh`, OSV/GHSA/CVE) and
 lists advisories per package, worst-severity first. Independent of `--online`.
 
+Every advisory lookup goes through vuln.mlab.sh. Lockfiles it reads are uploaded
+as is (npm, yarn, pnpm, Cargo, poetry, uv, Pipfile, requirements, composer,
+Gemfile, go.sum, pom.xml, gradle.lockfile, packages.lock.json, pubspec.lock, mix.lock); the rest are
+parsed locally and sent as OSV coordinates (`go.mod` without `go.sum`, a
+`.csproj` alone, SwiftPM's `Package.resolved`, `build.sbt` and `project.clj` as
+`Maven`, Haskell as `Hackage`, `renv.lock` as `CRAN` / `Bioconductor`,
+`Manifest.toml` as `Julia`, the npm / PyPI packages of `bun.lock`, `deno.lock`
+and conda files, Conan as `ConanCenter` - nearly
+empty in OSV). CocoaPods, vcpkg and Perl have no OSV ecosystem (nor do JSR and conda packages): they are reported as
+unassessed.
+
 ```bash
 postmortem tree . --vulns
 postmortem tree . --online --vulns      # reputation + CVEs together

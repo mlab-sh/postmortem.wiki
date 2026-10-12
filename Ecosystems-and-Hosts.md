@@ -9,13 +9,26 @@ ecosystem has its own page with lockfiles, quirks, and exceptions.
 
 | Ecosystem | Package managers / lockfiles | Online registry |
 | --- | --- | --- |
-| [**Node**](Node) | npm, pnpm, yarn (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`) | npm registry |
+| [**Node**](Node) | npm, pnpm, yarn, Bun (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`, `bun.lock`) | npm registry |
+| [**Deno**](Deno) | `deno.lock` (npm + JSR) | npm registry, JSR |
 | [**Python**](Python) | pip, Poetry (`requirements.txt`, `poetry.lock`) | PyPI |
 | [**Rust**](Rust) | Cargo (`Cargo.lock`) | crates.io |
 | [**Ruby**](Ruby) | Bundler (`Gemfile.lock`) | RubyGems |
 | [**PHP**](PHP) | Composer (`composer.lock`) | Packagist |
 | [**Go**](Go) | modules (`go.mod`, `go.sum`) | *(none - the module path is the repo)* |
-| [**Java**](Java) | Maven, Gradle (`pom.xml`, `build.gradle`) | deps.dev |
+| [**Java**](Java) | Maven, Gradle, sbt, Leiningen (`pom.xml`, `build.gradle`, `build.sbt`, `project.clj`) | deps.dev, Clojars |
+| [**.NET**](DotNet) | NuGet (`packages.lock.json`, `*.csproj`) | deps.dev |
+| [**CocoaPods**](Swift) | `Podfile.lock` | CocoaPods trunk |
+| [**SwiftPM**](Swift) | `Package.resolved` | *(none - the package path is the repo)* |
+| [**Dart / Flutter**](Dart) | pub (`pubspec.lock`) | pub.dev |
+| [**Elixir / Erlang**](Elixir) | Hex (`mix.lock`) | hex.pm |
+| [**Conan**](Cpp) | `conan.lock`, `conanfile.txt` / `.py` | conan-center-index recipes |
+| [**Conda**](Conda) | `environment.yml`, `conda-lock.yml` | conda-forge feedstocks |
+| [**Haskell**](Haskell) | Cabal, Stack (`cabal.project.freeze`, `stack.yaml.lock`) | Hackage |
+| [**R**](R) | renv (`renv.lock`) | crandb |
+| [**Perl**](Perl) | Carton (`cpanfile.snapshot`, `cpanfile`) | MetaCPAN |
+| [**Julia**](Julia) | Pkg (`Manifest.toml`) | General registry |
+| [**vcpkg**](Cpp) | `vcpkg.json`, `vcpkg_installed/vcpkg/status` | microsoft/vcpkg ports |
 | [**Homebrew**](Homebrew) | via [`system`](System) | formulae.brew.sh |
 | [**pacman**](Pacman) | via [`system`](System) | AUR RPC *(+ homepage → repo)* |
 | [**apt / dpkg**](Apt) | via [`system`](System) | *(none - homepage → repo)* |
@@ -23,7 +36,7 @@ ecosystem has its own page with lockfiles, quirks, and exceptions.
 | [**Nix**](Nix) | via [`system`](System) | *(none - store closure + signatures)* |
 | [**apk**](Apk) | via [`system`](System) | *(none - homepage → repo)* |
 
-> Go and Java are **flat-graph** ecosystems offline (transitive parent edges
+> Go, Java, SwiftPM, Dart, Conan 2 (and .NET without `packages.lock.json`, vcpkg without a build) are **flat-graph** ecosystems offline (transitive parent edges
 > can't be reconstructed without the toolchain). postmortem emits a
 > **diagnostic** when the graph is incomplete, so a small result is never
 > silently read as "clean".
@@ -45,8 +58,8 @@ what its lockfile records:
 | Support | Ecosystems | Source |
 | --- | --- | --- |
 | **Complete** (transitives included) | PHP, Python (pipenv), Java (Gradle) | The lockfile resolves the dev tree itself. |
-| **Seeded** (direct deps, then propagated) | Node, Rust, Python (poetry), Ruby, Java (Maven) | The manifest classifies direct deps; the graph does the rest. |
-| **None** | Go, Python (`requirements.txt`) | No distinction exists in the format. |
+| **Seeded** (direct deps, then propagated) | Node, Rust, Python (poetry), Ruby, Java (Maven), Elixir, Dart (direct only - no edges), Conan, vcpkg | The manifest classifies direct deps; the graph does the rest. |
+| **None** | Go, Python (`requirements.txt`), .NET, CocoaPods, SwiftPM | No distinction exists in the format. |
 
 ## Code hosts
 
