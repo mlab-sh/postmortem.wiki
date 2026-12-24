@@ -231,8 +231,8 @@ postmortem scan . --webhook https://collector.example/postmortem
 
 | Flags | Behaviour |
 | --- | --- |
-| `--json` | Written where it always went (stdout with `-o -`, otherwise a file). |
-| `--webhook URL` | Delivered. Nothing is printed and no file is written. |
+| `--json` | Written to `-o`, else to stdout when it is redirected (`\|`, `>`, CI), else to a dated file. |
+| `--webhook URL` | Delivered. Nothing is printed and no file is written (`sbom`, which has no other output, still writes its own). |
 | both | Written **and** delivered. |
 
 Asking only for the webhook writes nothing on purpose: a caller that wanted a
@@ -244,7 +244,7 @@ file would have said so.
 Error: webhook rejected the report: HTTP 500 collector is down
 ```
 
-The command exits non-zero. A webhook that quietly stopped arriving is worse
+The command exits 2. A webhook that quietly stopped arriving is worse
 than one that never worked — something downstream is waiting for it, so a run
 that could not deliver must not report success.
 
